@@ -18,3 +18,8 @@ The ideal solution would:
 * Be triggered through tooling or actions that manage permissions and access rather than from developer laptops
 * Provide `rollback` support in case changes are breaking
 * Manage DB schema in a controlled manner (ideally also with rollbacks)
+
+## Ideas for how to move towards ideal solution
+* Set up auth between github actions and AWS - probably oidc
+* On PR - deploy new database to cluster, deploy new api/ui (stage name is PR# or something), run integration tests
+* On merge, deploy to stage, on manual workflow, deploy to prod
